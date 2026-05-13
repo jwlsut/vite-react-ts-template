@@ -128,7 +128,9 @@ export default function LoginScreen() {
             登录
           </Btn>
           <div style={{ marginTop: 16, display: 'flex', justifyContent: 'space-between', fontSize: 13 }}>
-            <a className="kt-link">注册新账号</a>
+            <a className="kt-link" onClick={() => nav('/register')}>
+              注册新账号
+            </a>
             <a className="kt-link">忘记密码</a>
           </div>
         </div>

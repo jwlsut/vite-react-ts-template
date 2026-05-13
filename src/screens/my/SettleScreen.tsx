@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useLocation, useNavigate } from 'react-router-dom'
 import DashboardLayout from '../../components/layout/DashboardLayout'
 import Badge from '../../components/primitives/Badge'
 import Btn from '../../components/primitives/Btn'
@@ -26,7 +26,8 @@ const DETAIL: [string, string][] = [
 
 export default function SettleScreen() {
   const nav = useNavigate()
-  const [confirming, setConfirming] = useState(false)
+  const location = useLocation()
+  const [confirming, setConfirming] = useState(location.pathname.endsWith('/confirm'))
   return (
     <DashboardLayout sideActive="loans">
       <PageHeader title="提前结清" crumb={['个人中心', '我的贷款', '提前结清']} />
