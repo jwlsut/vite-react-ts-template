@@ -1,19 +1,33 @@
 import { render, screen } from '@testing-library/react'
-import userEvent from '@testing-library/user-event'
+import { MemoryRouter } from 'react-router-dom'
 import { describe, expect, it } from 'vitest'
 import App from './App'
 
-describe('App', () => {
-  it('renders the heading', () => {
-    render(<App />)
-    expect(screen.getByRole('heading', { level: 1, name: /Vite \+ React \+ TS/i })).toBeInTheDocument()
+describe('App routing', () => {
+  it('shows the login screen at /login', () => {
+    render(
+      <MemoryRouter initialEntries={['/login']}>
+        <App />
+      </MemoryRouter>,
+    )
+    expect(screen.getByText('欢迎登录')).toBeInTheDocument()
   })
 
-  it('increments the counter when clicked', async () => {
-    const user = userEvent.setup()
-    render(<App />)
-    const button = screen.getByRole('button', { name: /count is 0/i })
-    await user.click(button)
-    expect(screen.getByRole('button', { name: /count is 1/i })).toBeInTheDocument()
+  it('renders products screen at /apply/products', () => {
+    render(
+      <MemoryRouter initialEntries={['/apply/products']}>
+        <App />
+      </MemoryRouter>,
+    )
+    expect(screen.getByText('选择贷款产品')).toBeInTheDocument()
+  })
+
+  it('redirects unknown paths to /login', () => {
+    render(
+      <MemoryRouter initialEntries={['/nope']}>
+        <App />
+      </MemoryRouter>,
+    )
+    expect(screen.getByText('欢迎登录')).toBeInTheDocument()
   })
 })
