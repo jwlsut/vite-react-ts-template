@@ -39,6 +39,12 @@ pnpm dev          # http://localhost:5173
 | `pnpm test:run`     | Vitest 单次跑(CI 用)              |
 | `pnpm test:ui`      | 启动 Vitest UI 面板               |
 
+## 文档
+
+- [`CLAUDE.md`](./CLAUDE.md) — Claude Code 项目入口（新对话首读，含项目背景/路由表/技术约束）
+- [`docs/PRD.md`](./docs/PRD.md) — 完整需求文档（21 屏详细规格 + 业务规则 + 设计 token + 组件 API + 验收清单）
+- [`docs/design-source/`](./docs/design-source/) — 原始设计稿源码冻结副本（只读参考；改 UI 改 `src/screens/`）
+
 ## 目录结构
 
 ```
